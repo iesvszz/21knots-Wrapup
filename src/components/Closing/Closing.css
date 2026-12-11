@@ -1,0 +1,111 @@
+.closing { position: relative; background: var(--deep); color: #fff; overflow: clip; }
+
+.closing__horizon { position: relative; min-height: 100svh; display: grid; align-items: center; }
+.closing__media { position: absolute; inset: 0; }
+.closing__media::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 90vw;
+  height: 40vw;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(10, 132, 158, 0.28), transparent);
+  pointer-events: none;
+}
+.closing__media .swell, .closing__media img, .closing__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.closing__media .swell { -webkit-mask-image: linear-gradient(180deg, transparent 58%, #000 88%); mask-image: linear-gradient(180deg, transparent 58%, #000 88%); }
+.closing__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--deep) 0%, rgb(3 26 46 / 0) 28%, rgb(3 26 46 / 0) 72%, var(--deep) 100%);
+}
+
+.closing__content { position: relative; display: grid; gap: 1.75rem; justify-items: start; margin-top: -10vh; }
+.closing__title { font: 700 clamp(2.1rem, 5.2vw, 5.6rem)/0.98 var(--font); letter-spacing: -0.055em; }
+.closing__title em { font-style: normal; color: var(--blue-300); }
+.closing__message { display: grid; gap: 1rem; max-width: 52ch; }
+.closing__message p { font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark); }
+.closing__ph { position: absolute; right: var(--gutter); bottom: 2rem; }
+
+/* 2027 rises over the horizon */
+.closing__year { position: relative; display: grid; justify-items: center; padding-top: clamp(3rem, 10vh, 6rem); text-align: center; }
+.closing__welcome { font-size: 1rem; font-weight: 500; color: var(--blue-300); }
+.closing__num {
+  display: flex;
+  font: 600 clamp(7rem, 28vw, 26rem)/0.82 var(--font);
+  letter-spacing: -0.07em;
+}
+.closing__num { cursor: default; }
+.closing__digit { display: inline-block; overflow: hidden; padding: 0.06em 0.09em 0.08em; margin: -0.06em -0.09em -0.08em; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.closing__digit span {
+  display: inline-block;
+  padding: 0.04em 0.06em;
+  margin: -0.04em -0.06em;
+  transform: translateY(105%);
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 40%), rgb(10 200 220 / calc(var(--glow, 0) * 0.95)) 0, transparent 38%),
+    linear-gradient(180deg, #fff 30%, var(--blue-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 1.6s var(--ease);
+  transition-delay: calc(var(--i) * 120ms);
+}
+.closing__year.is-in .closing__digit span { transform: none; }
+
+.closing__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem;
+  margin-top: clamp(4rem, 10vh, 6rem);
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--line-dark);
+}
+.closing__brand { display: grid; gap: 1.25rem; justify-items: start; }
+.closing__brand .wordmark { font-size: 1.5rem; }
+.closing__tagline { font: 500 var(--fs-h3)/1.2 var(--font); letter-spacing: -0.03em; max-width: 22ch; }
+.closing__fin { align-self: end; justify-self: end; text-align: right; font: 600 var(--fs-h2)/1 var(--font); letter-spacing: -0.04em; }
+.closing__fin span { display: block; margin-top: 0.6rem; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--on-dark); }
+.closing__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; }
+
+@media (max-width: 699px) {
+  .closing__foot { grid-template-columns: 1fr; }
+  .closing__fin { justify-self: start; text-align: left; }
+}
+
+/* The rally line: bold, in the brand gradient light */
+.closing__rally {
+  margin: clamp(1.6rem, 4vh, 2.4rem) 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #ffffff 0%, #8fd0dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A slow, moving mix of the brand gradient behind the last screen. */
+.closing__content, .closing__year, .closing__foot { position: relative; z-index: 1; }
+.closing__mesh { position: absolute; left: 0; right: 0; bottom: 0; height: min(1500px, 170svh); overflow: hidden; pointer-events: none; opacity: 0.9;}
+.closing__mesh { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%); mask-image: linear-gradient(180deg, transparent 0%, #000 38%); }
+.closing__mesh span { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; }
+.closing__mesh span:nth-child(1) { left: -18vmax; bottom: -20vmax; background: radial-gradient(closest-side, rgba(0, 73, 146, 0.95), transparent); }
+.closing__mesh span:nth-child(2) { right: -16vmax; bottom: -12vmax; background: radial-gradient(closest-side, rgba(10, 132, 158, 0.9), transparent); }
+.closing__mesh span:nth-child(3) { left: 22%; bottom: 8%; width: 46vmax; height: 46vmax; background: radial-gradient(closest-side, rgba(143, 208, 220, 0.5), transparent); }
+.closing__mesh span:nth-child(4) { left: 48%; bottom: -24vmax; width: 54vmax; height: 54vmax; background: radial-gradient(closest-side, rgba(52, 211, 190, 0.45), transparent); }
+@keyframes cl-drift-a { to { transform: translate(24vw, -16vh) scale(1.15); } }
+@keyframes cl-drift-b { to { transform: translate(-28vw, -12vh) scale(0.9); } }
+@keyframes cl-drift-c { 0% { transform: translate(-10vw, 6vh) scale(0.9); } to { transform: translate(18vw, -14vh) scale(1.2); } }
+@keyframes cl-drift-d { to { transform: translate(-22vw, -20vh) rotate(40deg) scale(1.1); } }
+.closing__mesh.is-live span:nth-child(1) { animation: cl-drift-a 22s ease-in-out infinite alternate; }
+.closing__mesh.is-live span:nth-child(2) { animation: cl-drift-b 26s ease-in-out infinite alternate; }
+.closing__mesh.is-live span:nth-child(3) { animation: cl-drift-c 19s ease-in-out infinite alternate; }
+.closing__mesh.is-live span:nth-child(4) { animation: cl-drift-d 30s ease-in-out infinite alternate; }
+@media (max-width: 700px) { .closing__mesh span { width: 80vmax; height: 80vmax; } .closing__mesh span:nth-child(n + 3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .closing__mesh span { animation: none; } }

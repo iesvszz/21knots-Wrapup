@@ -1,0 +1,54 @@
+/* Moments */
+.moments__list { display: grid; gap: clamp(5rem, 14vh, 9rem); margin-top: clamp(3rem, 8vh, 5rem); }
+.moment { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.moment__head { position: sticky; top: 6rem; display: grid; gap: 1rem; justify-items: start; }
+.moment__meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.moment__idx { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 0.4rem; border-radius: var(--r-full); background: var(--grad); color: #fff; font-weight: 600; font-size: 0.8rem; }
+.moment__month { font-weight: 500; color: var(--navy); }
+.moment__title { font: 600 var(--fs-h2)/1 var(--font); letter-spacing: -0.04em; }
+.moment__caption { color: var(--muted); max-width: 32ch; }
+
+.moment__grid { display: grid; gap: var(--gap); }
+
+/* full — cinematic */
+.moment--full { grid-template-columns: 1fr; }
+.moment--full .moment__head { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 3rem; }
+.moment--full .moment__meta, .moment--full .moment__title { grid-column: 1; }
+.moment--full .moment__caption { grid-column: 2; grid-row: 2; justify-self: end; }
+.moment--full .moment__head > .bf:last-child:not(.moment__caption):not(.moment__meta) { grid-column: 2; justify-self: end; }
+.moment--full .moment__grid { order: -1; }
+.moment--full .media { border-radius: var(--r-lg); }
+
+/* collage — wide over two */
+.moment--collage .moment__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.moment--collage .moment__cell--1 { grid-column: 1 / -1; }
+
+/* pair — offset */
+.moment--pair .moment__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.moment--pair .moment__cell--2 { margin-top: 18%; }
+
+/* trio — editorial strip */
+.moment--trio .moment__grid { grid-template-columns: 1fr 1.25fr 1fr; align-items: center; }
+
+@media (max-width: 899px) {
+  .moment, .moment--full { grid-template-columns: 1fr; }
+  .moment__head, .moment--full .moment__head { position: static; display: grid; grid-template-columns: 1fr; }
+  .moment--full .moment__caption, .moment--full .moment__head > .bf { grid-column: 1 !important; justify-self: start !important; grid-row: auto !important; }
+  .moment--trio .moment__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+    scrollbar-width: none;
+  }
+  .moment--trio .moment__cell { flex: 0 0 70vw; scroll-snap-align: center; }
+}
+
+/* Pinboard — polaroids pinned to the page, as they were shared */
+.moment__pins { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(20px, 5vw, 72px); padding: clamp(8px, 2vw, 24px) 0; }
+.moment__pin { flex: 0 1 min(420px, 44%); }
+.moment__pin:nth-child(2) { margin-top: clamp(24px, 5vw, 70px); }
+.moment__pin button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.moment__pin img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+@media (max-width: 640px) { .moment__pin { flex-basis: 78%; } .moment__pin:nth-child(2) { margin-top: 0; } }

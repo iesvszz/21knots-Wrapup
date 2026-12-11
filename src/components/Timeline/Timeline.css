@@ -1,0 +1,253 @@
+/* ---------- The 2026 voyage — on the water, from above ---------- */
+.vy {
+  --vy-g: clamp(24px, 3.3vw, 56px);
+  --vy-sea: #071c26;
+  position: relative;
+  height: 460svh;
+  font-family: var(--font);
+  line-height: normal;
+  color: #fff;
+  background: var(--vy-sea);
+  -webkit-font-smoothing: antialiased;
+}
+.vy-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--vy-sea) var(--ocean) repeat;
+  background-size: 640px 320px;
+}
+
+/* The sea: taller than the stage, moved under the ship. */
+.vy-sea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 620%;
+  background: var(--ocean) repeat;
+  background-size: 640px 320px;
+  will-change: transform;
+}
+.vy-paint { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vy-paint polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.vy-trail { stroke: rgb(220 240 244 / 0.06); stroke-width: 26px; stroke-dasharray: 0 2; filter: blur(6px); }
+/* The charted course. */
+.vy-route { stroke: #e8f3f5; stroke-width: 1.5px; stroke-dasharray: 2 9; opacity: 0.45; }
+
+/* Channel buoys: red to port, green to starboard, each flashing on its own beat. */
+.vy-buoy {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  animation: vy-flash 2.6s infinite;
+}
+.vy-buoy--port { background: #ff6a5a; box-shadow: 0 0 6px 2px rgb(255 80 60 / 0.7), 0 0 22px 6px rgb(255 70 50 / 0.22); }
+.vy-buoy--star { background: #5ee69a; box-shadow: 0 0 6px 2px rgb(60 220 120 / 0.7), 0 0 22px 6px rgb(60 220 120 / 0.22); }
+@keyframes vy-flash { 0%, 100% { opacity: 0.35; } 8%, 22% { opacity: 1; } 40% { opacity: 0.35; } }
+
+/* The months, painted on the water. */
+.vy-mark {
+  position: absolute;
+  display: grid;
+  justify-items: start;
+  font-size: clamp(48px, 7.6vmin, 108px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: #f2f3f4;
+  opacity: 0.55;
+  white-space: nowrap;
+  transform: translate(0, -50%);
+}
+.vy-mark small { margin-bottom: 0.25em; font-size: 0.2em; font-weight: 600; letter-spacing: 0.2em; opacity: 0.7; }
+
+/* The 2027 line. */
+.vy-finish { position: absolute; display: flex; align-items: center; gap: 0; }
+.vy-finish__line { flex: 1; height: 3px; background: repeating-linear-gradient(90deg, rgb(236 238 240 / 0.8) 0 22px, transparent 22px 38px); }
+.vy-finish__light { width: 9px; height: 9px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 10px 3px rgb(255 240 200 / 0.85), 0 0 36px 10px rgb(255 230 170 / 0.25); animation: vy-flash 3.2s infinite; }
+.vy-finish__year {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.2vmin;
+  display: flex;
+  justify-content: center;
+  gap: 18vmin; /* the ship passes between the two halves */
+  font-size: clamp(90px, 16vmin, 200px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgb(236 238 240 / 0.86);
+}
+
+/* A slow swell over everything, so the water never sits dead still. */
+.vy-swell {
+  position: absolute;
+  inset: -320px -640px 0 0;
+  background: var(--ocean) repeat;
+  background-size: 640px 320px;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+  animation: vy-swell 38s linear infinite;
+  pointer-events: none;
+}
+@keyframes vy-swell { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(640px, 320px, 0); } }
+
+/* Light falls off towards the copy, and at the edges. */
+.vy-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(3 12 18 / 0.72) 0%, rgb(3 12 18 / 0.25) 38%, rgb(3 12 18 / 0) 55%),
+    radial-gradient(120% 90% at 62% 40%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.4) 100%);
+}
+
+/* The ship: drawn 120 × 660, bow up, turned to its heading. */
+.vy-ship {
+  position: absolute;
+  top: 38%;
+  left: 0;
+  height: min(62vmin, 600px);
+  aspect-ratio: 120 / 660;
+  will-change: transform;
+}
+.vy-svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; z-index: 1; }
+.vy-ship--shadow { opacity: 0.38; filter: blur(5px); }
+
+/* Foam: breaking waves on both sides and the stern wash, pinned to the water */
+.vy-foam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Navigation lights: red to port, green to starboard, white masthead and stern. */
+.vy-light { position: absolute; z-index: 2; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; }
+.vy-light--port { top: 79.8%; left: 6%; background: #ff5a4a; box-shadow: 0 0 6px 2px rgb(255 70 50 / 0.75); }
+.vy-light--star { top: 79.8%; left: 94%; background: #4ee08a; box-shadow: 0 0 6px 2px rgb(60 220 120 / 0.75); }
+.vy-light--mast { top: 4%; left: 50%; background: #fff; box-shadow: 0 0 8px 3px rgb(255 255 255 / 0.8); animation: vy-beacon 1.8s infinite; }
+.vy-light--aft { top: 98.6%; left: 50%; background: #fff; box-shadow: 0 0 6px 2px rgb(255 255 255 / 0.7); }
+@keyframes vy-beacon { 0%, 100% { opacity: 0.35; } 10%, 30% { opacity: 1; } }
+
+/* ---------- The copy, on glass ---------- */
+.vy-copy {
+  --vy-inset: clamp(40px, 7svh, 84px);
+  position: absolute;
+  top: var(--vy-inset);
+  bottom: var(--vy-inset);
+  left: var(--vy-g);
+  width: min(32vw, 460px);
+  display: grid;
+  align-content: center;
+  grid-template-rows: auto minmax(0, auto);
+  gap: 14px;
+  z-index: 3;
+}
+.vy-copy > .vy-glass--steps { min-height: clamp(300px, 40svh, 420px); }
+
+/* Soft blends into the sections before and after the voyage. */
+.vy::before, .vy::after { content: ''; position: absolute; left: 0; right: 0; height: 45svh; z-index: 6; pointer-events: none; }
+.vy::before { top: 0; background: linear-gradient(180deg, var(--deep) 0%, rgb(3 26 46 / 0.7) 30%, transparent 100%); }
+.vy::after { bottom: 0; background: linear-gradient(0deg, var(--deep) 0%, rgb(3 26 46 / 0.7) 30%, transparent 100%); }
+.vy-glass {
+  border-radius: 26px;
+  padding: clamp(22px, 2.4vw, 34px);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.035));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.16), 0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+.vy-label { margin: 0 0 clamp(14px, 2svh, 22px); font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: 0; color: rgb(255 255 255 / 0.7); }
+.vy-h { margin: 0; font-size: clamp(32px, 3.4vw, 60px); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; color: #fff; }
+.vy-accent { font-style: normal; color: #8fd0dc; }
+.vy-mline { display: block; overflow: hidden; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.vy-min { display: block; }
+.vy:not(.vy--still) [data-m] { transform: translate3d(0, 112%, 0); opacity: 0; }
+.vy:not(.vy--still) [data-f] { opacity: 0; }
+
+/* Twelve ticks: the months passed light up */
+.vy-rail { list-style: none; margin: clamp(20px, 3svh, 30px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.vy-rail li { position: relative; padding-top: 10px; text-align: center; font-size: 10px; font-weight: 560; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.35); transition: color 0.5s; }
+.vy-rail li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.14); transition: background 0.5s; }
+.vy-rail li.is-on { color: rgb(255 255 255 / 0.85); }
+.vy-rail li.is-on::before { background: linear-gradient(90deg, #8fd0dc, #fff); }
+
+/* The month's post, cross-fading as the year goes by */
+.vy-photo { position: relative; height: clamp(120px, 17svh, 170px); margin-bottom: 14px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, rgb(10 132 158 / 0.35), rgb(0 73 146 / 0.35)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.vy-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity 600ms ease; }
+.vy-photo img.is-now { opacity: 1; }
+
+/* The months, three at a time; the current one in full light */
+.vy-window {
+  height: clamp(220px, 30svh, 290px);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.vy-steps { display: grid; gap: 18px; margin: 0; padding: clamp(32px, 4.4svh, 44px) 0; list-style: none; transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vy-steps > li { opacity: 0.3; transition: opacity 500ms; }
+.vy-steps > li.is-on { opacity: 0.55; }
+.vy-steps > li.is-now { opacity: 1; }
+.vy-steps h3 { display: flex; gap: 14px; margin: 0; font-size: 12px; font-weight: 560; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; }
+.vy-steps h3 span { color: rgb(255 255 255 / 0.5); }
+.vy-steps p { margin: 6px 0 0; font-size: clamp(17px, 1.3vw, 21px); font-weight: 400; line-height: 1.32; letter-spacing: -0.015em; color: rgb(255 255 255 / 0.86); }
+.vy-steps > li.is-pending p { font-style: italic; color: rgb(255 255 255 / 0.6); }
+
+/* ---------- Narrow / portrait: the title above, the current month below ---------- */
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  .vy { height: 420svh; }
+  .vy-shade { background: linear-gradient(180deg, rgb(3 12 18 / 0.75) 0%, rgb(3 12 18 / 0) 30%, rgb(3 12 18 / 0) 62%, rgb(3 12 18 / 0.8) 100%); }
+  .vy-ship { top: 46%; height: min(64vw, 40svh); }
+  .vy-copy { inset: calc(56px + 4svh) var(--vy-g) 5svh; width: auto; display: flex; flex-direction: column; transform: none; gap: 0; }
+  .vy-glass--head { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .vy-glass--steps { margin-top: auto; padding: 20px 22px; }
+  .vy-copy > .vy-glass--steps { min-height: 0; }
+  .vy-window { height: auto; overflow: visible; -webkit-mask: none; mask: none; }
+  .vy-steps { display: grid; padding: 0; transform: none !important; }
+  .vy-steps > li, .vy-steps > li.is-on { grid-area: 1 / 1; opacity: 0; }
+  .vy-steps > li.is-now { opacity: 1; }
+  .vy-mark { font-size: clamp(26px, 7vw, 38px); opacity: 0.4; }
+  .vy-photo { height: 120px; }
+  .vy-finish__year { gap: 34vmin; font-size: clamp(64px, 18vw, 120px); }
+}
+
+/* ---------- Reduced motion: one still frame, every month listed ---------- */
+.vy--still { height: auto; }
+.vy--still .vy-stage { position: relative; height: auto; min-height: 100svh; padding: 8svh 0; }
+.vy--still .vy-swell, .vy--still .vy-buoy, .vy--still .vy-light, .vy--still .vy-finish__light { animation: none; }
+.vy--still .vy-copy { position: relative; top: auto; transform: none; width: min(560px, calc(100% - 2 * var(--vy-g))); }
+.vy--still .vy-window { height: auto; overflow: visible; -webkit-mask: none; mask: none; }
+.vy--still .vy-steps { padding: 0; transform: none !important; }
+.vy--still .vy-steps > li { opacity: 1; grid-area: auto; }
+.vy--still .vy-steps p { font-size: 16px; }
+.vy--still .vy-photo { display: none; }
+
+/* Each month: the project count, the design / technical split and the work by domain. */
+.vy-count { display: flex; align-items: flex-end; gap: 12px; margin: 10px 0 0; }
+.vy-count b { font: 600 clamp(44px, 4.2vw, 64px)/0.9 var(--font); letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, #8fd0dc); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
+.vy-count span { display: grid; gap: 3px; padding-bottom: 4px; font-size: 15px; font-weight: 500; color: rgb(255 255 255 / 0.85); }
+.vy-count small { font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.58); }
+.vy-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.vy-tags li { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px 6px; border-radius: 999px; font-size: 13px; line-height: 1.2; color: rgb(255 255 255 / 0.82); background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.vy-tags b { font-weight: 600; color: #8fd0dc; }
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  .vy-count b { font-size: 46px; }
+  .vy-tags li { font-size: 12px; padding: 4px 9px 5px; }
+}
+
+/* One month at a time, always whole on screen — it changes as the ship passes that month's mark. */
+.vy-window { height: auto; overflow: visible; -webkit-mask: none; mask: none; }
+.vy-steps { display: grid; padding: 0; transform: none !important; }
+.vy-steps > li, .vy-steps > li.is-on { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 420ms ease, transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vy-steps > li.is-now { opacity: 1; transform: none; pointer-events: auto; }
+.vy-steps .vy-tags li { opacity: 0; transform: translateY(6px); transition: opacity 360ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1); }
+.vy-steps > li.is-now .vy-tags li { opacity: 1; transform: none; }
+.vy-steps > li.is-now .vy-tags li:nth-child(2) { transition-delay: 40ms; }
+.vy-steps > li.is-now .vy-tags li:nth-child(3) { transition-delay: 80ms; }
+.vy-steps > li.is-now .vy-tags li:nth-child(4) { transition-delay: 120ms; }
+.vy-steps > li.is-now .vy-tags li:nth-child(5) { transition-delay: 160ms; }
+.vy-steps > li.is-now .vy-tags li:nth-child(n + 6) { transition-delay: 200ms; }
+.vy--still .vy-steps > li, .vy--still .vy-steps .vy-tags li { opacity: 1; transform: none; grid-area: auto; }

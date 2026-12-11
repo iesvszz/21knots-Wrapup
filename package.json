@@ -1,0 +1,21 @@
+{
+  "name": "21knots-year-in-motion-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "21Knots \u2014 Year in Motion 2026. Interactive year-end digital yearbook.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "placeholders": "node --import ./scripts/register-assets.mjs scripts/list-placeholders.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

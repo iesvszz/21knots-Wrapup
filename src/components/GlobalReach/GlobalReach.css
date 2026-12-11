@@ -1,0 +1,111 @@
+/* ---------- Reach: the route globe ---------- */
+.reach { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 85% 30%, #08314a 0%, #04192b 55%, #031322 100%); color: #eef6f8; }
+.reach__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
+.reach__copy { position: relative; z-index: 2; display: grid; gap: clamp(1.6rem, 4vh, 2.4rem); }
+.reach__legend { display: grid; gap: 1rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(238, 246, 248, 0.85); }
+.reach__legend p { margin: 0.4rem 0 0 1.4rem; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(238, 246, 248, 0.7); }
+.reach__key { display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; border-radius: 50%; vertical-align: -1px; }
+.reach__key--port { background: #8fd0dc; box-shadow: 0 0 0 3px rgba(143, 208, 220, 0.25); }
+.reach__key--event { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2); }
+.reach__hint { font-size: 0.8rem; color: rgba(238, 246, 248, 0.5); }
+
+/* The globe: big, pushed into the right corner */
+.reach__globe { position: relative; width: min(980px, 64vw); aspect-ratio: 1; margin-right: calc(var(--gutter) * -1 - 11vw); justify-self: end; }
+.rg { position: relative; width: 100%; height: 100%; touch-action: pan-y; }
+.rg__canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.rg[data-dragging] .rg__canvas { cursor: grabbing; }
+.rg__tip {
+  position: absolute;
+  transform: translate(14px, -50%);
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(4, 25, 43, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.rg__tip strong { font-weight: 600; }
+.rg__tip span { color: rgba(238, 246, 248, 0.7); }
+
+/* Figures, on glass */
+.reach__stats { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: var(--gap); margin-top: clamp(1rem, 4vh, 2.5rem); }
+.rx-card { height: 100%; display: grid; align-content: start; gap: 1.2rem; padding: clamp(1.3rem, 2.4vw, 1.9rem); border-radius: var(--r-lg); background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.rx-card__title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238, 246, 248, 0.6); }
+
+.rx-bars__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; height: 170px; align-items: end; }
+.rx-bars__list li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 0.4rem; height: 100%; }
+.rx-bars__val { align-self: end; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; }
+.rx-bars__val small { margin-left: 0.25rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; color: rgba(238, 246, 248, 0.55); }
+.rx-bars__bar { align-self: end; width: 100%; height: calc(var(--h) * 100%); border-radius: 8px 8px 3px 3px; background: var(--grad-v); transform-origin: bottom; transform: scaleY(0); transition: transform 1s var(--ease) calc(var(--i) * 90ms); }
+.rx-bars__list li.is-ytd .rx-bars__bar { background: linear-gradient(180deg, rgba(143, 208, 220, 0.75), rgba(143, 208, 220, 0.12)); }
+.rx-bars.is-in .rx-bars__bar { transform: scaleY(1); }
+.rx-bars__year { font-size: 0.75rem; font-weight: 600; color: rgba(238, 246, 248, 0.6); }
+
+.rx-mix__bar { display: flex; gap: 3px; height: 14px; border-radius: 999px; overflow: hidden; }
+.rx-mix__bar span { background: rgba(143, 208, 220, var(--o)); }
+.rx-mix__bar span:first-child { background: var(--grad); }
+.rx-mix__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.rx-mix__list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.7rem; font-size: 0.95rem; }
+.rx-mix__list i { width: 9px; height: 9px; border-radius: 3px; background: rgba(143, 208, 220, var(--o)); }
+.rx-mix__list li:first-child i { background: var(--grad); }
+.rx-mix__list b { font-size: 1.15rem; font-weight: 600; }
+
+.rx-class ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rx-class li { padding: 0.5rem 0.85rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font-size: 0.86rem; font-weight: 500; }
+
+@media (max-width: 899px) {
+  .reach__grid { grid-template-columns: 1fr; }
+  .reach__globe { width: 118vw; margin: -2rem -24vw 0 0; justify-self: end; }
+  .reach__stats { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-bars__bar { transform: none; transition: none; }
+}
+
+/* Hover interactions on the three stats cards (pointer devices only) */
+.rx-card { position: relative; isolation: isolate; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background-color 0.5s var(--ease); }
+.rx-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(10, 132, 158, 0.32), rgba(0, 73, 146, 0.12) 40%, transparent 70%);
+  transition: opacity 0.4s var(--ease);
+}
+.rx-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(143, 208, 220, 0.9), rgba(143, 208, 220, 0.08) 60%, transparent 80%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity 0.4s var(--ease);
+}
+.rx-bars__val, .rx-bars__year, .rx-mix__list li, .rx-mix__bar span, .rx-class li { transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.35s var(--ease); }
+.rx-bars__list li { cursor: default; transition: opacity 0.35s var(--ease); }
+.rx-bars__bar { transition: transform 1s var(--ease) calc(var(--i) * 90ms), filter 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.rx-mix__list li { margin: 0 -0.6rem; padding: 0.35rem 0.6rem; border-radius: 10px; cursor: default; }
+.rx-class li { cursor: default; }
+
+@media (hover: hover) and (pointer: fine) {
+  .rx-card:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 60px -24px rgba(10, 132, 158, 0.55); }
+  .rx-card:hover::before, .rx-card:hover::after { opacity: 1; }
+
+  .rx-bars__list:hover li:not(:hover) { opacity: 0.4; }
+  .rx-bars__list li:hover .rx-bars__bar { filter: brightness(1.3) saturate(1.2); box-shadow: 0 0 28px -4px rgba(10, 132, 158, 0.8); }
+  .rx-bars__list li:hover .rx-bars__val { transform: translateY(-6px) scale(1.12); }
+  .rx-bars__list li:hover .rx-bars__year { color: #fff; }
+
+  .rx-mix__list li:hover { background: rgba(255, 255, 255, 0.07); transform: translateX(4px); }
+  .rx-mix__list li:hover b { color: #8fd0dc; }
+  .rx-mix:has(.rx-mix__list li:hover) .rx-mix__bar span { opacity: 0.3; }
+  .rx-mix:has(.rx-mix__list li:nth-child(1):hover) .rx-mix__bar span:nth-child(1),
+  .rx-mix:has(.rx-mix__list li:nth-child(2):hover) .rx-mix__bar span:nth-child(2),
+  .rx-mix:has(.rx-mix__list li:nth-child(3):hover) .rx-mix__bar span:nth-child(3),
+  .rx-mix:has(.rx-mix__list li:nth-child(4):hover) .rx-mix__bar span:nth-child(4) { opacity: 1; filter: brightness(1.3); }
+
+  .rx-class li:hover { transform: translateY(-3px) scale(1.06); background: var(--grad); box-shadow: 0 10px 24px -10px rgba(10, 132, 158, 0.9); }
+  .rx-class ul:hover li:not(:hover) { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-card, .rx-card:hover, .rx-class li:hover, .rx-mix__list li:hover, .rx-bars__list li:hover .rx-bars__val { transform: none; }
+}

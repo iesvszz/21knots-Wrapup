@@ -1,0 +1,119 @@
+.sticky-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(3rem, 8vh, 5rem);
+}
+
+/* Left — project stories */
+.pj { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: 3rem 0; }
+.pj + .pj { border-top: 1px solid var(--border); }
+.pj__mobile-media { display: none; }
+.pj__meta { display: flex; align-items: center; gap: 0.75rem; }
+.pj__idx {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pj__cat { font-weight: 500; color: var(--blue); }
+.pj__title { font: 600 var(--fs-h2)/1.02 var(--font); letter-spacing: -0.04em; text-wrap: balance; }
+.pj__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.92rem; }
+.pj__sep { width: 4px; height: 4px; border-radius: 50%; background: var(--muted-2); }
+.pj__summary { max-width: 46ch; color: var(--muted); font-size: var(--fs-lead); line-height: 1.55; }
+
+.pj__specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0 0; }
+.pj__spec { padding: 0.9rem 1rem; border-radius: var(--r); background: var(--bg-soft); border: 1px solid var(--border); }
+.pj__spec dt { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pj__spec dd { margin: 0.3rem 0 0; font-weight: 600; font-size: 1.05rem; }
+
+.pj__outcomes { display: grid; gap: 0.8rem; justify-items: start; margin-top: 0.5rem; }
+.pj__outcomes .label { color: var(--muted); }
+.pj__outcomes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.pj__outcomes li { display: flex; align-items: center; gap: 0.7rem; }
+.pj__check { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--blue-50); color: var(--blue); flex: 0 0 auto; }
+
+/* Right — pinned panel */
+.sticky-scroll__panel { position: relative; }
+.panel {
+  position: sticky;
+  top: 4.5vh;
+  height: 91vh;
+  max-height: 760px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--deep);
+  box-shadow: var(--shadow-lg);
+}
+.panel__stack { position: absolute; inset: 0; }
+.panel__item { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); }
+.panel__item.is-active { opacity: 1; transform: none; z-index: 1; }
+.panel__item .media { border-radius: 0; }
+.panel__item .frame-ph { padding: 1.25rem 3rem 5.5rem 1.25rem; }
+.panel__bar {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  color: var(--navy);
+  font-weight: 500;
+  pointer-events: none;
+}
+.panel__count { color: var(--blue); }
+.panel__dots { position: absolute; right: 1.25rem; top: 50%; z-index: 2; transform: translateY(-50%); display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.panel__dots li { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); transition: height 0.5s var(--ease), background 0.5s var(--ease); }
+.panel__dots li.is-active { height: 22px; border-radius: 4px; background: #fff; }
+
+
+/* Total + scope details */
+.pj-total { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); margin-top: clamp(2.5rem, 6vh, 4rem); padding-bottom: clamp(1.5rem, 4vh, 2.5rem); border-bottom: 1px solid var(--border); }
+.pj-total__num { font: 600 clamp(5rem, 16vw, 13rem)/0.82 var(--font); letter-spacing: -0.06em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
+.pj-total__label { padding-bottom: 0.6rem; font-size: var(--fs-lead); line-height: 1.35; color: var(--muted); }
+.pj__first { padding: 0.25rem 0.7rem; border-radius: var(--r-full); background: var(--grad); color: #fff; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; }
+.pj__count { display: flex; align-items: baseline; gap: 0.7rem; }
+.pj__count-num { font: 600 clamp(2.6rem, 5vw, 4rem)/1 var(--font); letter-spacing: -0.04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
+.pj__count-unit { color: var(--muted); font-size: var(--fs-lead); }
+.pj__work { display: grid; gap: 0.8rem; margin-top: 0.4rem; }
+.pj__work .label { color: var(--muted); }
+.pj__work ul { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--border); }
+.pj__work li { display: flex; align-items: baseline; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-weight: 500; line-height: 1.35; }
+.pj__work li::before { content: ''; flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); transform: translateY(-0.15em); }
+.pj__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
+.pj__note-label { font-weight: 600; color: var(--navy); }
+
+@media (max-width: 899px) {
+  .sticky-scroll { grid-template-columns: 1fr; }
+  .sticky-scroll__panel { display: none; }
+  .pj { min-height: 0; padding: 2.5rem 0; }
+  .pj__mobile-media { display: block; margin-bottom: 0.5rem; }
+}
+@media (max-width: 499px) {
+  .pj__specs { grid-template-columns: 1fr 1fr; }
+}
+
+.pj__lede { margin: 0; max-width: 40ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--muted); }
+.pj__count-num { font-size: clamp(4rem, 8vw, 7rem); line-height: 0.9; }
+.panel { background: transparent; box-shadow: none; }
+.panel .media, .pj__mobile-media .media { background: transparent; }
+.panel .media img, .pj__mobile-media .media img { object-fit: contain; background: transparent; }
+
+/* Engineering photos at their own size, with rounded corners */
+.panel__item { display: grid; place-items: center; }
+.panel__item .media { position: relative; inset: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; }
+.panel__item .media > * { position: static; }
+.panel .media img { position: static; display: block; width: auto; height: auto; max-width: 100%; max-height: min(91vh, 760px); object-fit: contain; border-radius: var(--r-lg); }
+.pj__mobile-media .media img { border-radius: var(--r-lg); }

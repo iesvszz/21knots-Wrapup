@@ -1,0 +1,71 @@
+/*
+ * 21KNOTS — design tokens · White & brand gradient (#004992 → #0a849e)
+ * ------------------------------------------------------------------
+ * Provisional brand values — replace with the official 21Knots palette
+ * when supplied. Every component reads from these variables.
+ */
+
+:root {
+  /* Surfaces */
+  --white: #ffffff;
+  --bg: #ffffff;
+  --bg-soft: #f3f8fa;
+  --bg-tint: #e7f2f5;
+  --deep: #031a2e; /* night sections */
+  --deep-2: #06304a;
+
+  /* Ink */
+  --navy: #0a1f33;
+  --navy-80: rgba(10, 31, 51, 0.8);
+  --muted: #546778;
+  --muted-2: #8b9cab;
+
+  /* Brand gradient — #004992 → #0a849e (the only accent family) */
+  --grad: linear-gradient(90deg, #004992 0%, #0a849e 100%);
+  --grad-v: linear-gradient(180deg, #004992 0%, #0a849e 100%);
+  --blue: #004992;
+  --teal: #0a849e;
+  --blue-500: #06679a;
+  --blue-400: #3b97b2;
+  --blue-300: #8fd0dc;
+  --blue-200: #bfe3ea;
+  --blue-100: #dbeef2;
+  --blue-50: #eff8fa;
+
+  /* Lines */
+  --border: #e1eaee;
+  --border-strong: #c8d9e0;
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --on-dark: rgba(255, 255, 255, 0.72);
+
+  /* Type — DM Sans throughout */
+  --font: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --fs-hero: clamp(3.4rem, 11.4vw, 12.5rem);
+  --fs-display: clamp(2.8rem, 8.6vw, 9.5rem);
+  --fs-h1: clamp(2.4rem, 5.4vw, 5.6rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3.6rem);
+  --fs-h3: clamp(1.35rem, 2vw, 1.9rem);
+  --fs-h4: clamp(1.05rem, 1.3vw, 1.25rem);
+  --fs-lead: clamp(1.05rem, 1.25vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-label: 0.75rem;
+  --fs-stat: clamp(3.4rem, 7.4vw, 7.6rem);
+
+  /* Space & shape */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  --section: clamp(5.5rem, 16vh, 11rem);
+  --maxw: 1320px;
+  --r-sm: 10px;
+  --r: 18px;
+  --r-lg: 28px;
+  --r-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.05), 0 1px 1px rgba(10, 27, 61, 0.03);
+  --shadow: 0 1px 2px rgba(10, 27, 61, 0.04), 0 12px 32px -14px rgba(10, 27, 61, 0.16);
+  --shadow-lg: 0 2px 4px rgba(10, 27, 61, 0.04), 0 40px 80px -30px rgba(10, 27, 61, 0.28);
+
+  /* Motion — one calm curve */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

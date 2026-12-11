@@ -1,0 +1,77 @@
+/* ---------- Morph card (moments) ---------- */
+.mc-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  contain: layout paint;
+  isolation: isolate;
+  background: #fff;
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 28px 60px -28px rgba(3, 26, 46, 0.45), 0 0 0 1px rgba(3, 26, 46, 0.06);
+}
+.mc-card[data-open='true'] { cursor: default; }
+.mc-card *, .mc-card *::before, .mc-card *::after { box-sizing: border-box; }
+.mc-card img { max-width: none; }
+.mc-card:focus-visible { box-shadow: 0 28px 60px -28px rgba(3, 26, 46, 0.45), 0 0 0 2px var(--teal); }
+.mc-ghost { position: absolute; inset: 0; visibility: hidden; pointer-events: none; display: flex; flex-direction: column; }
+.mc-ghost-a { padding: 22px 24px; container-type: inline-size; }
+.mc-ghost-a .mc-head { display: flex; align-items: center; gap: 14px; }
+.mc-ghost-a .mc-headtxt { flex: 1; min-width: 0; }
+.mc-ghost-a .mc-gstats { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mc-ghost-a .mc-gstat { padding: 0 10px 0 14px; }
+.mc-ghost-a .mc-gstat:first-child { padding-left: 0; }
+.mc-ghost-b { padding: 7px; container-type: inline-size; }
+.mc-ghost-b .mc-gframe { flex: 1 1 auto; min-height: 96px; }
+.mc-ghost-b .mc-body { flex: none; padding: 16px 12px 10px; }
+.mc-ghost-b .mc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.mc-ghost-b .mc-gstats { display: flex; gap: 18px; }
+.mc-ghost-b .mc-gbtn { margin-left: auto; }
+.mc-t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; letter-spacing: -0.03em; line-height: 1.18; }
+.mc-a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.3; margin-top: 3px; }
+.mc-ghost-b .mc-a { margin-top: 4px; }
+.mc-syn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 13.5px; line-height: 1.5; margin: 12px 0 0; color: var(--muted); }
+.mc-gs { display: inline-block; vertical-align: top; }
+.mc-sv { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+.mc-sl { display: block; font-size: 12px; line-height: 1.3; margin-top: 3px; white-space: nowrap; }
+.mc-gbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.mc-ghost-a .mc-gbtn { height: 38px; padding: 0 18px; }
+.mc-ghost-b .mc-gbtn { height: 42px; padding: 0 20px; }
+.mc-live { position: absolute; left: 0; top: 0; will-change: transform; }
+.mc-ink > span { display: block; }
+.mc-ink > .mc-inkd { position: absolute; left: 0; top: 0; width: 100%; }
+.mc-inkl .mc-t, .mc-inkl .mc-sv { color: #f6f9fb; }
+.mc-inkd .mc-t, .mc-inkd .mc-sv { color: var(--navy); }
+.mc-inkl .mc-a { color: rgba(246, 249, 251, 0.72); }
+.mc-inkd .mc-a { color: var(--teal); font-weight: 500; }
+.mc-inkl .mc-sl { color: rgba(246, 249, 251, 0.62); }
+.mc-inkd .mc-sl { color: var(--muted); }
+.mc-div { background: rgba(255, 255, 255, 0.28); }
+.mc-frame { position: absolute; left: 0; top: 0; overflow: hidden; background: #0a1f33; z-index: 0; }
+.mc-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.mc-empty { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 10%, #0a849e 0%, #004992 55%, #031a2e 100%); }
+.mc-empty span { margin-top: 18%; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.8); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.mc-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(3, 18, 32, 0.55) 0%, rgba(3, 18, 32, 0) 32%, rgba(3, 18, 32, 0) 56%, rgba(3, 18, 32, 0.78) 100%); }
+.mc-ctl { position: absolute; inset: 0; pointer-events: none; }
+.mc-arrow { position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(10, 31, 51, 0.32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.mc-arrow svg { width: 14px; height: 14px; display: block; }
+.mc-dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 2px; }
+.mc-dot { width: 16px; height: 16px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.mc-dot::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); transition: background-color 0.3s; }
+.mc-dot[aria-current='true']::before { background: #fff; }
+.mc-btn { position: absolute; left: 0; top: 0; border: 0; padding: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; display: grid; place-items: center; overflow: hidden; background: none; z-index: 3; }
+.mc-btn > .mc-glass { position: absolute; inset: 0; border-radius: inherit; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); }
+.mc-btn > .mc-solid { position: absolute; inset: 0; border-radius: inherit; background: var(--grad); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.mc-btn > .mc-bl { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.mc-btn:focus-visible, .mc-arrow:focus-visible, .mc-dot:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.mc-btnshadow { position: absolute; left: 0; top: 0; border-radius: 999px; pointer-events: none; box-shadow: 0 10px 22px -8px rgba(0, 73, 146, 0.5); z-index: 2; }
+@container (max-width: 340px) {
+  .mc-ghost-a .mc-gstats { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .mc-ghost-a .mc-gstat { padding: 0 0 0 10px; }
+}
+@container (max-width: 380px) {
+  .mc-ghost-b .mc-gbtn { flex: 1 1 100%; margin-left: 0; }
+}
