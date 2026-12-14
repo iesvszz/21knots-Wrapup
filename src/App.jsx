@@ -38,10 +38,8 @@ export default function App() {
 
         <Projects />
 
-        <TextReveal {...i.beforeZeroqu} />
         <Zeroqu />
 
-        <TextReveal {...i.beforeMoments} />
         <Memories />
 
         <TextReveal {...i.beforeTimeline} />
