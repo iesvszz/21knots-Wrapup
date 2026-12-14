@@ -295,3 +295,7 @@
 .zq-launch > span:last-child { font-size: 14px; color: rgba(16, 52, 38, 0.72); }
 .zq--still .zq-launches, .zq-copy .zq-launches { position: static; transform: none; margin: 1.4rem auto 0; justify-content: center; }
 @media (max-width: 700px) { .zq-launches { grid-template-columns: 1fr; width: auto; } .zq-copy .zq-launches { width: 100%; } .zq-launch { padding: 14px 16px 16px; } }
+
+/* No panel behind the opening words — just "Zeroqu new launches." */
+.zq-sky { display: none; }
+.zq-hero { background: transparent; box-shadow: none; }

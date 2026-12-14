@@ -371,16 +371,6 @@ export function Zeroqu() {
                   </span>
                 ))}
               </h2>
-              <div className="zq-launches">
-            {zeroquIntro.launches.map((l, i) => (
-              <div className="zq-launch" key={l.name}>
-                <span className="zq-launch__n num">0{i + 1}</span>
-                <span className="zq-launch__tag">{l.tag}</span>
-                <b>{l.name}</b>
-                <span>{l.text}</span>
-              </div>
-            ))}
-          </div>
             </div>
           </div>
           {zeroquTabs.map((t, i) => (
@@ -422,16 +412,6 @@ export function Zeroqu() {
               </span>
             ))}
           </h2>
-          <div className="zq-launches" data-z="lead">
-            {zeroquIntro.launches.map((l, i) => (
-              <div className="zq-launch" key={l.name}>
-                <span className="zq-launch__n num">0{i + 1}</span>
-                <span className="zq-launch__tag">{l.tag}</span>
-                <b>{l.name}</b>
-                <span>{l.text}</span>
-              </div>
-            ))}
-          </div>
           <div className="zq-h2" data-z="h2wrap" aria-hidden="true">
             {zeroquIntro.title2.map((t) => (
               <span key={t} data-z="h2">
