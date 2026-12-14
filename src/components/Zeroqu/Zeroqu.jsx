@@ -364,7 +364,6 @@ export function Zeroqu() {
               <span className="zq-pill">{zeroquIntro.service}</span>
             </div>
             <div className="zq-copy">
-              <span className="zq-badge">{zeroquIntro.line}</span>
               <h2 className="zq-h1" id="zeroqu-title">
                 {zeroquIntro.title.map((t) => (
                   <span key={t}>
@@ -372,7 +371,16 @@ export function Zeroqu() {
                   </span>
                 ))}
               </h2>
-              <p className="zq-lead">{zeroquIntro.text}</p>
+              <div className="zq-launches">
+            {zeroquIntro.launches.map((l, i) => (
+              <div className="zq-launch" key={l.name}>
+                <span className="zq-launch__n num">0{i + 1}</span>
+                <span className="zq-launch__tag">{l.tag}</span>
+                <b>{l.name}</b>
+                <span>{l.text}</span>
+              </div>
+            ))}
+          </div>
             </div>
           </div>
           {zeroquTabs.map((t, i) => (
@@ -407,9 +415,6 @@ export function Zeroqu() {
             <img className="zq-logo" src={zeroquIntro.logo} alt={zeroquIntro.logoAlt} />
             <span className="zq-pill">{zeroquIntro.service}</span>
           </div>
-          <span className="zq-badge" data-z="badge">
-            <i aria-hidden="true" /> {zeroquIntro.line}
-          </span>
           <h2 className="zq-h1" id="zeroqu-title">
             {zeroquIntro.title.map((t) => (
               <span key={t} data-z="h1">
@@ -417,9 +422,16 @@ export function Zeroqu() {
               </span>
             ))}
           </h2>
-          <p className="zq-lead" data-z="lead">
-            {zeroquIntro.text}
-          </p>
+          <div className="zq-launches" data-z="lead">
+            {zeroquIntro.launches.map((l, i) => (
+              <div className="zq-launch" key={l.name}>
+                <span className="zq-launch__n num">0{i + 1}</span>
+                <span className="zq-launch__tag">{l.tag}</span>
+                <b>{l.name}</b>
+                <span>{l.text}</span>
+              </div>
+            ))}
+          </div>
           <div className="zq-h2" data-z="h2wrap" aria-hidden="true">
             {zeroquIntro.title2.map((t) => (
               <span key={t} data-z="h2">

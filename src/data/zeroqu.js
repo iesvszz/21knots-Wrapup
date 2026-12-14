@@ -10,8 +10,12 @@ import zeroquLogo from '../assets/zeroqu-logo.webp';
 
 export const zeroquIntro = {
   kicker: 'Zeroqu by 21Knots',
-  title: ['Green is good.', 'Zeroqu is where it *begins.*'],
-  title2: ['New in 2026:', 'two *launches.*'],
+  title: ['Zeroqu', 'new *launches.*'],
+  title2: ['Inside the', 'two *launches.*'],
+  launches: [
+    { name: 'Hull Performance module', tag: 'New module · 2026', text: 'Fouling prediction with physics-based modelling.' },
+    { name: 'Bulk Carrier Calculator', tag: 'New tool · 2026', text: 'Fast, accurate chartering calculations.' },
+  ],
   text: 'Zeroqu is our maritime sustainability service — helping operators kickstart and accelerate their journey to green, from emission compliance to AI-powered vessel performance.',
   logo: zeroquLogo,
   logoAlt: 'Zeroqu',

@@ -45,10 +45,10 @@ section[tabindex='-1']:focus { outline: none; }
 .closing__brand .wordmark--img, .loader .wordmark--img { height: 36px; }
 
 /* ---------- Story interludes (scroll-linked text reveal) ---------- */
-.reveal-story { --p: 0; position: relative; height: 220vh; background: var(--white); }
+.reveal-story { position: relative; background: var(--white); }
 .reveal-story--soft { background: var(--bg-soft); }
 .reveal-story--deep { background: var(--deep); color: #fff; }
-.reveal-story__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; }
+.reveal-story__sticky { min-height: 72svh; display: grid; align-items: center; padding: clamp(4rem, 12vh, 9rem) 0; }
 .reveal-story__inner { display: grid; gap: 1.6rem; max-width: 1180px; }
 .reveal-story__lead {
   display: inline-flex;
@@ -67,14 +67,21 @@ section[tabindex='-1']:focus { outline: none; }
   text-wrap: balance;
 }
 .reveal-story__w {
-  /* each word lights up as overall progress passes its position */
-  opacity: calc(0.14 + 0.86 * clamp(0, (var(--p) * 1.25 * var(--n) - var(--i)), 1));
-  transition: opacity 0.2s linear;
+  /* words rise in one after another once the passage is in view */
+  display: inline-block;
+  opacity: 0.08;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+  transition-delay: calc(var(--i) * 55ms);
 }
+.reveal-story.is-in .reveal-story__w { opacity: 1; transform: none; filter: none; }
+.reveal-story__lead { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-story.is-in .reveal-story__lead { opacity: 1; transform: none; }
 .reveal-story__w.is-accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .reveal-story--deep .reveal-story__w.is-accent { color: var(--blue-300); }
 @media (max-width: 699px) {
-  .reveal-story { height: 180vh; }
+  .reveal-story__sticky { min-height: 60svh; }
 }
 
 /* ---------- Layout ---------- */

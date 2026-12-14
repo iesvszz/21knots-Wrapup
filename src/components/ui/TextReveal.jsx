@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { prefersReducedMotion, subscribeScroll } from '../../hooks/motion.js';
+import { prefersReducedMotion } from '../../hooks/motion.js';
 
 /**
- * TextReveal — a passage pinned in the middle of the screen whose words
- * light up one by one as the reader scrolls (scroll-linked, not timed).
+ * TextReveal — a passage between chapters. When it comes into view its
+ * words rise in one after another on their own (timed, played once).
  * Used for the interludes that carry the story from one chapter to the next.
  *
  * tone: 'light' | 'soft' | 'deep' — match the chapter that follows.
@@ -16,15 +16,20 @@ export function TextReveal({ text, lead, tone = 'light' }) {
   useEffect(() => {
     const el = ref.current;
     if (prefersReducedMotion()) {
-      el.style.setProperty('--p', '1');
-      return;
+      el.classList.add('is-in');
+      return undefined;
     }
-    return subscribeScroll((_, vh) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
-      el.style.setProperty('--p', p.toFixed(4));
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (
