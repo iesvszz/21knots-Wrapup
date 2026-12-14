@@ -27,7 +27,7 @@ export const interludes = {
   },
   beforeZeroqu: {
     lead: 'Across the group',
-    text: 'Alongside the engineering, our sustainability service was building too — and in 2026 it *launched.*',
+    text: 'Alongside the engineering, our hull performance module was building too — and in 2026 it *launched.*',
     tone: 'light',
   },
   beforeMoments: {

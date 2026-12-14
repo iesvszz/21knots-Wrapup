@@ -339,7 +339,7 @@ export function HaloClients() {
         </div>
 
         <div className="halo__count" ref={countRef} aria-hidden="true">
-          <small>Clients</small>
+          <small>Of 650+ clients</small>
           <span className="halo__digits">
             {digitCol('t')}
             {digitCol('o')}
@@ -361,7 +361,7 @@ export function HaloClients() {
             <span className="halo__hint">Drag the ring to spin it</span>
             <div className="halo__stat">
               <b data-stat="">0</b>
-              <small>Clients</small>
+              <small>Of 650+ clients</small>
             </div>
           </div>
         </div>

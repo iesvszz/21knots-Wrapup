@@ -22,25 +22,25 @@ export const stats = [
   {
     id: 'engineering',
     label: 'Projects in 2026',
-    value: 255,
-    suffix: '',
-    description: '118 design and 137 technical projects, January to 10 December.',
+    value: 300,
+    suffix: '+',
+    description: 'Design, engineering and technical projects across the year.',
     image: w_drydock,
     imageLabel: 'In the dry dock, 2026',
   },
   {
     id: 'ut',
     label: 'UTM inspections',
-    value: 59,
-    suffix: '',
+    value: 75,
+    suffix: '+',
     description: 'Ultrasonic thickness measurement and gauging, including pre-dock and in-dock UTM.',
     image: null,
   },
   {
     id: 'docking',
     label: 'Docking assignments',
-    value: 24,
-    suffix: '',
+    value: 55,
+    suffix: '+',
     description: 'Dry-dock supervision, dry-dock assistants, steel supervision and docking plans.',
     image: w_blueprints,
     imageLabel: 'Docking plans, reviewed',
@@ -48,8 +48,8 @@ export const stats = [
   {
     id: 'inspections',
     label: 'Other inspections',
-    value: 48,
-    suffix: '',
+    value: 50,
+    suffix: '+',
     description: 'MO 32, pre-purchase, IHM, FAT attendance, technical audits and condition surveys.',
     image: w_port,
     imageLabel: 'Inspection in port',
@@ -71,6 +71,14 @@ export const stats = [
     image: w_valve,
     imageLabel: 'Compliance checks on board',
   },
+  {
+    id: 'clients',
+    label: 'Clients',
+    value: 650,
+    suffix: '+',
+    description: 'Owners, operators, yards and class societies.',
+    image: null,
+  },
 ];
 
 /**
@@ -81,11 +89,8 @@ export const firsts = {
   kicker: 'A year of firsts',
   title: 'New waters, *by the numbers.*',
   items: [
-    { id: 'cruise', short: 'Cruise', stat: '1', unit: 'new industry', title: 'Cruise', detail: 'Into the cruise industry, starting with a cruise vessel pilot transfer.' },
-    { id: 'mo32', short: 'MO 32', stat: '48', unit: 'specialist inspections', title: 'MO 32 inspections', detail: 'Alongside pre-purchase, IHM, FAT attendance, audits and condition surveys.' },
-    { id: 'prepurchase', short: 'Pre-purchase', stat: '15+', unit: 'in one month', title: 'Pre-purchase inspections', detail: 'Across Asia, helping buyers see a vessel clearly before they commit.' },
-    { id: 'fpso', short: 'FPSO', stat: '1', unit: 'turret upgrade', title: 'FPSO project', detail: 'An FPSO turret upgrade.' },
-    { id: 'cfd', short: 'CFD', stat: '10+', unit: 'CFD projects', title: 'CFD projects', detail: 'From a V-guard upgrade to propeller design.' },
-    { id: 'products', short: 'Products', stat: '5', unit: 'product developments', title: 'New products', detail: 'From a cargo drop reel to a spreader assembly, plus 4 loadicator projects.' },
+    { id: 'industry', short: 'New industry', stat: '1', unit: 'new industry', title: 'New industry: cruise', detail: 'Into the cruise industry, starting with a cruise vessel pilot transfer.' },
+    { id: 'product', short: 'Product approved', stat: 'ABS', unit: 'approved', title: 'New product approved', detail: 'Our loadicator software, approved by ABS under the new Grain Code.' },
+    { id: 'specialization', short: 'Specialization', stat: '50+', unit: 'specialist inspections', title: 'New specialization: MO 32', detail: 'MO 32 joined pre-purchase, IHM, FAT attendance and condition surveys.' },
   ],
 };

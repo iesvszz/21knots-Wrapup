@@ -48,10 +48,18 @@ export function Statistics() {
     <section id="our-year" className="section stats" tabIndex={-1} aria-labelledby="our-year-title">
       <div className="wrap">
         <SectionHeader id="our-year-title" about="Our 2026 at a glance — the work, in numbers." title={['Measured in hulls,', 'hours and *people.*']} text={statsIntro.text} align="split" />
-        <div className="bento">
-          {stats.map((s, i) => (
-            <StatCell s={s} i={i} key={s.id} />
-          ))}
+        <div className="bento bento--split">
+          <StatCell s={stats[0]} i={0} />
+          <BlurFade as="article" className="bento__cell bento__list" delay={90}>
+            <ul>
+              {stats.slice(1).map((s) => (
+                <li key={s.id}>
+                  <NumberTicker value={s.value} suffix={s.suffix} className="bento__list-num" />
+                  <span className="bento__list-label">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </BlurFade>
         </div>
 
       </div>

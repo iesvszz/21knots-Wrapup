@@ -7,7 +7,6 @@ import { Projects } from './components/Projects/Projects.jsx';
 import { Zeroqu } from './components/Zeroqu/Zeroqu.jsx';
 import { Memories } from './components/Memories/Memories.jsx';
 import { Timeline } from './components/Timeline/Timeline.jsx';
-import { GlobalReach } from './components/GlobalReach/GlobalReach.jsx';
 import { HaloClients } from './components/Clients/HaloClients.jsx';
 import { Closing } from './components/Closing/Closing.jsx';
 import { LightboxProvider } from './components/shared/Lightbox.jsx';
@@ -33,7 +32,8 @@ export default function App() {
         <TextReveal {...i.beforeYear} />
         <Statistics />
 
-        <TextReveal {...i.beforePeople} />
+        <HaloClients />
+
         <People />
 
         <TextReveal {...i.beforeProjects} />
@@ -47,11 +47,6 @@ export default function App() {
 
         <TextReveal {...i.beforeTimeline} />
         <Timeline />
-
-        <GlobalReach />
-
-        <TextReveal {...i.beforeClients} />
-        <HaloClients />
 
         <TextReveal {...i.beforeEpilogue} />
         <Closing />

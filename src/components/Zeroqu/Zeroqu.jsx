@@ -374,10 +374,6 @@ export function Zeroqu() {
               </h2>
               <p className="zq-lead">{zeroquIntro.text}</p>
             </div>
-            <div className="zq-dash zq-dash--still">
-              <Dashboard />
-              <MiniCalc still />
-            </div>
           </div>
           {zeroquTabs.map((t, i) => (
             <div className="zq-stack" key={t.id}>
@@ -424,10 +420,6 @@ export function Zeroqu() {
           <p className="zq-lead" data-z="lead">
             {zeroquIntro.text}
           </p>
-          <div className="zq-dash" data-z="dash">
-            <Dashboard />
-            <MiniCalc />
-          </div>
           <div className="zq-h2" data-z="h2wrap" aria-hidden="true">
             {zeroquIntro.title2.map((t) => (
               <span key={t} data-z="h2">
