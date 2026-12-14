@@ -71,14 +71,6 @@ export const stats = [
     image: w_valve,
     imageLabel: 'Compliance checks on board',
   },
-  {
-    id: 'clients',
-    label: 'Clients',
-    value: 650,
-    suffix: '+',
-    description: 'Owners, operators, yards and class societies.',
-    image: null,
-  },
 ];
 
 /**

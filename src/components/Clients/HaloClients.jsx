@@ -102,7 +102,7 @@ export function HaloClients() {
     const cards = cardRefs.current;
     const cols = Array.from(countRef.current.querySelectorAll('[data-col]'));
     const lines = Array.from(barRef.current.querySelectorAll('[data-line]'));
-    const statNum = barRef.current.querySelector('[data-stat]');
+    const statNum = null;
     const statEl = barRef.current.querySelector('.halo__stat');
     const hint = barRef.current.querySelector('.halo__hint');
     const slot = (Math.PI * 2) / n;
@@ -244,7 +244,7 @@ export function HaloClients() {
         el.style.transform = `translateY(${((1 - q) * 105).toFixed(1)}%)`;
       });
       const st = easeOut3(span(p, S.stat));
-      statNum.textContent = String(Math.round(n * st));
+      if (statNum) statNum.textContent = String(Math.round(n * st));
       statEl.style.opacity = span(p, [S.stat[0] - 0.03, S.stat[0] + 0.03]).toFixed(3);
       live = p > S.dive[1] - 0.05;
       hint.style.opacity = live ? '1' : '0';
@@ -360,8 +360,8 @@ export function HaloClients() {
           <div className="halo__meta">
             <span className="halo__hint">Drag the ring to spin it</span>
             <div className="halo__stat">
-              <b data-stat="">0</b>
-              <small>Of 650+ clients</small>
+              <b>650+</b>
+              <small>Clients</small>
             </div>
           </div>
         </div>

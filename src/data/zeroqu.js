@@ -10,7 +10,7 @@ import zeroquLogo from '../assets/zeroqu-logo.webp';
 
 export const zeroquIntro = {
   kicker: 'Zeroqu by 21Knots',
-  title: ['Zeroqu', 'new *launches.*'],
+  title: ['Zeroqu new *launches.*'],
   title2: ['Inside the', 'two *launches.*'],
   launches: [
     { name: 'Hull Performance module', tag: 'New module · 2026', text: 'Fouling prediction with physics-based modelling.' },

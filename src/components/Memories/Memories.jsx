@@ -18,8 +18,8 @@ const slotRatios = {
 
 /** Height of the morph card in the first slot of each layout. */
 const cardHeight = (layout, narrow) => {
-  if (narrow) return '460px';
-  return { full: '600px', collage: '460px', pair: '560px', trio: '480px' }[layout] || '520px';
+  if (narrow) return '360px';
+  return { full: '440px', collage: '360px', pair: '400px', trio: '360px' }[layout] || '400px';
 };
 
 /*

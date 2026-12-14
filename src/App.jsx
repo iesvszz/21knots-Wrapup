@@ -36,7 +36,6 @@ export default function App() {
 
         <People />
 
-        <TextReveal {...i.beforeProjects} />
         <Projects />
 
         <TextReveal {...i.beforeZeroqu} />
@@ -48,7 +47,6 @@ export default function App() {
         <TextReveal {...i.beforeTimeline} />
         <Timeline />
 
-        <TextReveal {...i.beforeEpilogue} />
         <Closing />
       </main>
     </LightboxProvider>
