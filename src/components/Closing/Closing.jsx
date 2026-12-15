@@ -64,9 +64,6 @@ export function Closing() {
               </BlurFade>
             ))}
           </div>
-          <BlurFade as="p" className="closing__rally" delay={850}>
-            {closing.rally}
-          </BlurFade>
         </div>
       </div>
 

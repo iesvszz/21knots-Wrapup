@@ -34,7 +34,6 @@ export const site = {
       '300+ projects. 650+ clients. A first year in cruise. New products, two Zeroqu launches and 24 new crew. We did not drift through 2026 — we steered it.',
       'Next up: bigger goals, sharper engineering and the same crew that made 2026 happen. Same energy, more knots.',
     ],
-    rally: 'Bigger waves. Bolder builds. Same crew. Let’s run it.',
     nextYear: '2027',
     welcome: 'Next stop',
     image: null, // e.g. '/media/closing/horizon.jpg'
