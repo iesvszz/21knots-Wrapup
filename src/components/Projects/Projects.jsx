@@ -1,6 +1,7 @@
 import { projects, projectsIntro } from '../../data/projects.js';
 import { BlurFade } from '../ui/BlurFade.jsx';
 import { NumberTicker, SectionHeader } from '../ui/primitives.jsx';
+import { CardDeal } from './CardDeal.jsx';
 import './Projects.css';
 
 /**
@@ -22,18 +23,26 @@ export function Projects() {
           </span>
         </BlurFade>
 
-        <div className="pj-grid">
-          {projects.map((p, i) => (
-            <BlurFade as="article" className="pj-card" delay={(i % 3) * 80} key={p.id}>
-              <span className="pj-card__num">
-                <b className="num">{p.count}</b> <small>{p.unit}</small>
-              </span>
-              <h3 className="pj-card__title">{p.scope}</h3>
-              <p className="pj-card__note">{p.note}</p>
-            </BlurFade>
-          ))}
-        </div>
       </div>
+
+      <CardDeal
+        className="pj-deal"
+        cards={projects.map((p) => ({
+          label: `${p.count} ${p.unit} — ${p.scope}`,
+          content: (
+            <div className="dc">
+              <span className="dc__num">
+                <b>{p.count}</b>
+                <small>{p.unit}</small>
+              </span>
+              <div>
+                <h3 className="dc__title">{p.scope}</h3>
+                <p className="dc__note">{p.note}</p>
+              </div>
+            </div>
+          ),
+        }))}
+      />
     </section>
   );
 }
