@@ -8,7 +8,7 @@
   --zq-mint: #e4eed8;
   --zq-line: rgba(20, 53, 40, 0.12);
   position: relative;
-  height: 400vh;
+  height: 320vh;
   background: var(--zq-paper);
   color: var(--zq-ink);
 }

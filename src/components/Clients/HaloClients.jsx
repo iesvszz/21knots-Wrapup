@@ -100,7 +100,7 @@ export function HaloClients() {
     const scene = sceneRef.current;
     const ring = ringRef.current;
     const cards = cardRefs.current;
-    const cols = Array.from(countRef.current.querySelectorAll('[data-col]'));
+    const cols = Array.from((countRef.current?.querySelectorAll.bind(countRef.current) ?? (() => []))('[data-col]'));
     const lines = Array.from(barRef.current.querySelectorAll('[data-line]'));
     const statNum = null;
     const statEl = barRef.current.querySelector('.halo__stat');
@@ -224,8 +224,8 @@ export function HaloClients() {
       const count = shown;
       const cIn = easeOut3(span(p, [0.0, 0.06]));
       const cOut = span(p, S.countOut);
-      countRef.current.style.opacity = (cIn * (1 - cOut)).toFixed(3);
-      countRef.current.style.transform = `translateY(${((1 - cIn) * 30 - cOut * 12).toFixed(1)}px)`;
+      if (countRef.current) countRef.current.style.opacity = (cIn * (1 - cOut)).toFixed(3);
+      if (countRef.current) countRef.current.style.transform = `translateY(${((1 - cIn) * 30 - cOut * 12).toFixed(1)}px)`;
       cols.forEach((el, i) => {
         el.style.transform = `translateY(${(-odometer(count, 1 - i) * (100 / 11)).toFixed(3)}%)`;
       });
@@ -338,14 +338,6 @@ export function HaloClients() {
           </h2>
         </div>
 
-        <div className="halo__count" ref={countRef} aria-hidden="true">
-          <small>Of 650+ clients</small>
-          <span className="halo__digits">
-            {digitCol('t')}
-            {digitCol('o')}
-          </span>
-        </div>
-
         <div className="halo__bar" ref={barRef}>
           <p className="halo__head">
             <span className="halo__line">
@@ -360,7 +352,7 @@ export function HaloClients() {
           <div className="halo__meta">
             <span className="halo__hint">Drag the ring to spin it</span>
             <div className="halo__stat">
-              <b>650+</b>
+              <b>550+</b>
               <small>Clients</small>
             </div>
           </div>

@@ -58,7 +58,7 @@ function Strip({ card, side, k }) {
   );
 }
 
-export function CardDeal({ cards, columns = 4, aspect = 0.72, radius = 24, length = 3.2, tint = '#004992', tintInk = '#ffffff', curl = 100, headroom = 0.1, footroom = 0.08, children, className = '' }) {
+export function CardDeal({ cards, columns = 4, aspect = 0.72, radius = 24, length = 2.4, tint = '#004992', tintInk = '#ffffff', curl = 100, headroom = 0.1, footroom = 0.08, children, className = '' }) {
   const section = useRef(null);
   const panel = useRef(null);
   const settings = useRef({ columns, aspect, length, curl, headroom, footroom });
@@ -127,7 +127,7 @@ export function CardDeal({ cards, columns = 4, aspect = 0.72, radius = 24, lengt
       then = now;
       const { curl: cu } = settings.current;
       const rect = sec.getBoundingClientRect();
-      const target = reduced ? 1 : clamp(-rect.top / Math.max(1, rect.height - H));
+      const target = reduced ? 1 : clamp((H - rect.top) / Math.max(1, rect.height));
       P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
       pane.style.setProperty('--p', P.toFixed(4));
 

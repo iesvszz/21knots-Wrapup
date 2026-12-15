@@ -254,7 +254,8 @@ export function Zeroqu() {
 
   useStory(
     ref,
-    ({ pin: s, h }) => {
+    ({ pin: s0, h }) => {
+      const s = 0.17 + s0 * 0.83; // the empty opening hold is skipped: the second title follows straight on
       const E = els.current;
       const one = (k) => (E[k] ? E[k][0] : null);
       const blur = (el, k, dy = 0, amt = 10) => {
@@ -265,8 +266,8 @@ export function Zeroqu() {
       };
 
       /* ---- hero: the copy lifts away, the dashboard climbs, then the hero folds into a band ---- */
-      const out = 1 - easeInOut(seg(s, 0.015, 0.1));
-      const lift = -110 * easeInOut(seg(s, 0, 0.12));
+      const out = 1 - easeInOut(seg(s, 0.2, 0.26));
+      const lift = -110 * easeInOut(seg(s, 0.19, 0.27));
       (E.h1 || []).forEach((el, i) => blur(el, out, lift * (1 - i * 0.1)));
       blur(one('badge'), out, lift * 1.2);
       blur(one('lead'), out, lift * 0.75);

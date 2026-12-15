@@ -422,19 +422,8 @@ export function NewJoinersFile({
           ))}
 
           <div ref={coverRef} className="ffl-cover" style={{ left: `${SPINE * 100}%`, transformOrigin: '0 50%' }}>
-            <div className="ffl-sheen" aria-hidden="true" />
             <div ref={faceRef} className="ffl-face">
-              <div className="ffl-head">
-                <span className="ffl-title">{title}</span>
-                {subtitle ? <span>{subtitle}</span> : null}
-                {line ? <span>{line}</span> : null}
-              </div>
-              <div className="ffl-foot">
-                <span>{footer}</span>
-                <span className="ffl-mark">
-                  <b>21</b>KNOTS
-                </span>
-              </div>
+              <div className="ffl-head"><span className="ffl-big">People we hired!</span></div>
               <svg className="ffl-pclip" viewBox="0 0 24 94" width={pcH * (24 / 94)} height={pcH} style={{ top: -pcH * 0.13 }} aria-hidden="true">
                 <defs>
                   <linearGradient ref={gradRef} id="ffl-pclip-grad" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(18 .5 .5)">

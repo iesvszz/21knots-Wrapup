@@ -46,7 +46,7 @@ import logo37 from '../assets/clients/37-pasha-hawaii.webp';
 export const clientsIntro = {
   kicker: 'The company we keep',
   title: ['The fleets we', '*work* *alongside.*'],
-  text: '650+ clients — owners, operators, yards and class societies. These are a few of them.',
+  text: '550+ clients — owners, operators, yards and class societies. These are a few of them.',
 };
 
 export const clients = [

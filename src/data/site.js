@@ -31,7 +31,7 @@ export const site = {
     headline: 'FULL SPEED AHEAD.',
     title: ['Look how far we’ve come.', 'Hello, *2027!*'],
     message: [
-      '300+ projects. 650+ clients. A first year in cruise. New products, two Zeroqu launches and 24 new crew. We did not drift through 2026 — we steered it.',
+      '300+ projects. 550+ clients. A first year in cruise. New products, two Zeroqu launches and 24 new crew. We did not drift through 2026 — we steered it.',
       'Next up: bigger goals, sharper engineering and the same crew that made 2026 happen. Same energy, more knots.',
     ],
     nextYear: '2027',
