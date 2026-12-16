@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { events, momentsIntro } from '../../data/events.js';
 import { useLightbox } from '../shared/Lightbox.jsx';
 import { BlurFade } from '../ui/BlurFade.jsx';
@@ -11,6 +12,7 @@ import './Memories.css';
  */
 function Moment({ e, index }) {
   const open = useLightbox();
+  const [ar, setAr] = useState({});
   const photos = e.photos
     .filter((p) => p.src)
     .map((p) => ({ ...p, caption: p.caption || `${e.title} — ${p.label}` }));
@@ -21,8 +23,8 @@ function Moment({ e, index }) {
     <BlurFade as="article" id={`moment-${e.id}`} className={`mtile mtile--${shown.length}`} delay={(index % 3) * 80} aria-labelledby={`${e.id}-title`}>
       <div className="mtile__photos">
         {shown.map((p, i) => (
-          <button type="button" key={i} className="mtile__ph" onClick={() => open(photos, i, e.title)} aria-label={`Open photo: ${p.label}`}>
-            <img src={p.src} alt={p.label} loading="lazy" decoding="async" />
+          <button type="button" key={i} className="mtile__ph" style={{ flexGrow: ar[i] || 1.33 }} onClick={() => open(photos, i, e.title)} aria-label={`Open photo: ${p.label}`}>
+            <img src={p.src} alt={p.label} loading="lazy" decoding="async" onLoad={(ev) => { const t = ev.currentTarget; if (t.naturalHeight) setAr((o) => ({ ...o, [i]: t.naturalWidth / t.naturalHeight })); }} />
             {i === shown.length - 1 && more > 0 && <span className="mtile__more">+{more}</span>}
           </button>
         ))}

@@ -15,7 +15,7 @@ export const site = {
     logoLight: logo21,
     logoDark: logo21,
     tagline: "Expertise we're built on. Powered by intelligence.",
-    statement: 'A year shaped by people. Driven by expertise. Connected by possibilities.',
+    statement: '',
   },
 
   hero: {

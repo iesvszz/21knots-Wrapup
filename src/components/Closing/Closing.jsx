@@ -91,7 +91,6 @@ export function Closing() {
         </BlurFade>
         <div className="closing__end">
           <span>© 21Knots · Year in Motion 2026</span>
-          <span>{brand.statement}</span>
         </div>
       </footer>
     </section>

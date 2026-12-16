@@ -1,6 +1,6 @@
 /* Halo Clients — CSS 3D ring of client logos, pinned and driven by scroll. */
 
-.halo { position: relative; height: 340vh; background: var(--white); }
+.halo { position: relative; height: 100vh; height: 100svh; background: var(--white); }
 .halo__stage {
   position: sticky;
   top: 0;
@@ -136,7 +136,7 @@
 .halo__stat small { display: block; margin-top: 0.4rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
 @media (max-width: 699px) {
-  .halo { height: 300vh; }
+  .halo { height: 100svh; }
   .halo__bar { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 200px; }
   .halo__meta { width: 100%; justify-content: space-between; align-items: center; }
   .halo__title { max-width: 10ch; }

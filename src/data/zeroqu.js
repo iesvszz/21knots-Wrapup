@@ -11,7 +11,7 @@ import zeroquLogo from '../assets/zeroqu-logo.webp';
 export const zeroquIntro = {
   kicker: 'Zeroqu by 21Knots',
   title: ['Zeroqu new *launches.*'],
-  title2: ['Inside the', 'two *launches.*'],
+  title2: ['Zeroqu new *launches.*'],
   launches: [
     { name: 'Hull Performance module', tag: 'New module · 2026', text: 'Fouling prediction with physics-based modelling.' },
     { name: 'Bulk Carrier Calculator', tag: 'New tool · 2026', text: 'Fast, accurate chartering calculations.' },

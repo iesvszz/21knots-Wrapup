@@ -255,7 +255,7 @@ export function Zeroqu() {
   useStory(
     ref,
     ({ pin: s0, h }) => {
-      const s = 0.17 + s0 * 0.83; // the empty opening hold is skipped: the second title follows straight on
+      const s = 0.27 + s0 * 0.73; // the empty opening hold is skipped: the second title follows straight on
       const E = els.current;
       const one = (k) => (E[k] ? E[k][0] : null);
       const blur = (el, k, dy = 0, amt = 10) => {

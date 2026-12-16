@@ -164,6 +164,8 @@ export function HaloClients() {
     let visible = false;
     let last = performance.now();
     let spin = 0;
+    let startAt = -1;
+    const PLAY_MS = 7000;
     const cache = cards.map(() => ({ t: '', o: '' }));
 
     const draw = () => {
@@ -173,8 +175,10 @@ export function HaloClients() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
+      // plays on its own once the section is on screen (no longer tied to scrolling)
       const r = section.getBoundingClientRect();
-      const p = clamp01(-r.top / Math.max(1, r.height - L.H));
+      if (startAt < 0 && r.top < L.H * 0.35 && r.bottom > L.H * 0.65) startAt = now;
+      const p = startAt < 0 ? 0 : clamp01((now - startAt) / PLAY_MS);
 
       // build + counter
       let shown = 0;
