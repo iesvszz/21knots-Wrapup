@@ -64,16 +64,12 @@ function layoutFor(W, H, n) {
   const pw = Math.floor(Math.min(byWidth, fw * (rows > 1 && !compact ? 0.56 : 0.7), byHeight));
   const ph = Math.round(pw * PRINT_RATIO);
   const cards = [];
-  // open: the spread sits on the right, the cards line up to its right edge
-  const gridW = cols * pw + (cols - 1) * gap;
-  const shiftX = compact ? 0 : Math.max(0, W - g - gridW / 2 - W / 2);
-  const openBx = compact ? closed.x : W - g - fw;
   for (let i = 0; i < n; i++) {
     const c = i % cols;
     const r = Math.floor(i / cols);
     const inRow = Math.min(cols, n - r * cols);
     cards.push({
-      x: W / 2 + shiftX + (c - (inRow - 1) / 2) * (pw + gap),
+      x: W / 2 + (c - (inRow - 1) / 2) * (pw + gap),
       y: cy + (r - (rows - 1) / 2) * (ph + gap),
       r: compact ? SPREAD_R[i % 6] * 0.5 : SPREAD_R[i % 6],
     });
@@ -86,7 +82,7 @@ function layoutFor(W, H, n) {
     ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
     : { x: jaw.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 };
   const via = compact ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 } : { x: jaw.x + (rest.x - jaw.x) * 0.85, y: jaw.y };
-  return { W, H, compact, vp, cy, fw, fh, closed, openBx, pw, ph, cards, n, bcW, jaw, rest, via };
+  return { W, H, compact, vp, cy, fw, fh, closed, pw, ph, cards, n, bcW, jaw, rest, via };
 }
 
 function restState(n, open) {
@@ -146,10 +142,9 @@ function step(S, open, ms) {
 
 function pose(L, S) {
   const angle = clamp01(S.cover) * 180;
-  // centred while closed; slides to the right as it opens, and back to the centre as it folds
-  const o = clamp01(S.cover);
-  const ease = o * o * (3 - 2 * o);
-  const bx = L.closed.x + (L.openBx - L.closed.x) * ease;
+  const cos = Math.cos((angle * Math.PI) / 180);
+  const leftEdge = L.compact ? 0 : Math.min(0, SPINE * L.fw + (1 - SPINE) * L.fw * cos);
+  const bx = L.W / 2 - (leftEdge + L.fw) / 2;
   const by = L.closed.y;
   const prints = [];
   for (let i = 0; i < L.n; i++) {
