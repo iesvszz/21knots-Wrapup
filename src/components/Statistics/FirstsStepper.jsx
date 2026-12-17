@@ -356,7 +356,7 @@ export function FirstsStepper({ kicker, title, items, stepLength = 55 }) {
                 <article key={s.id} aria-hidden={!on} className={`fs-step ${on ? 'is-on' : ''}`}>
                   <div className="fs-text" data-on={on}>
                     <span className="fs-badge num">{String(i + 1).padStart(2, '0')}</span>
-                    <p className="fs-stat num">
+                    <p className={`fs-stat num${String(s.stat).length > 4 ? " fs-stat--word" : ""}`}>
                       {s.stat}
                       <small>{s.unit}</small>
                     </p>
