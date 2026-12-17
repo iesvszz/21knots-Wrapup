@@ -43,6 +43,7 @@ export function Projects() {
                 </li>
               ))}
             </ul>
+            <p className="bento__more">and many others</p>
           </BlurFade>
         </div>
       </div>

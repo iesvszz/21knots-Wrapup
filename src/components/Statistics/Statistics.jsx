@@ -59,6 +59,7 @@ export function Statistics() {
                 </li>
               ))}
             </ul>
+            <p className="bento__more">and other projects</p>
           </BlurFade>
         </div>
 

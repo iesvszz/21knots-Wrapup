@@ -102,3 +102,7 @@
 .bento__list-num { order: 2; font: 600 clamp(2rem, 3.4vw, 3.4rem)/1 var(--font); letter-spacing: -0.045em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
 .bento__list-label { font-size: clamp(15px, 1vw + 8px, 18px); font-weight: 500; color: var(--navy); }
 @media (max-width: 860px) { .bento--split { grid-template-columns: 1fr; } .bento--split .bento__cell--hero { min-height: 420px; } }
+
+.bento__list { display: flex; flex-direction: column; }
+.bento__list ul { flex: 1; }
+.bento__more { margin: 0.6rem 0 0; font-size: 14px; font-style: italic; color: var(--muted); }
