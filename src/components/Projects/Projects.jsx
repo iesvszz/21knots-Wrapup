@@ -33,7 +33,7 @@ export function Projects() {
 
           <BlurFade as="article" className="bento__cell bento__list pj-list" delay={90}>
             <ul>
-              {projects.map((p) => (
+              {projects.slice(0, 4).map((p) => (
                 <li key={p.id}>
                   <span className="bento__list-num">{p.count}</span>
                   <span className="bento__list-label">
@@ -43,7 +43,7 @@ export function Projects() {
                 </li>
               ))}
             </ul>
-            <p className="bento__more">and many others</p>
+            <p className="bento__more">and other more projects</p>
           </BlurFade>
         </div>
       </div>

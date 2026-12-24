@@ -52,7 +52,7 @@ export function Statistics() {
           <StatCell s={stats[0]} i={0} />
           <BlurFade as="article" className="bento__cell bento__list" delay={90}>
             <ul>
-              {stats.slice(1).map((s) => (
+              {stats.slice(1, 4).map((s) => (
                 <li key={s.id}>
                   <NumberTicker value={s.value} suffix={s.suffix} className="bento__list-num" />
                   <span className="bento__list-label">{s.label}</span>

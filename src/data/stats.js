@@ -82,7 +82,7 @@ export const firsts = {
   title: 'New waters, *by the numbers.*',
   items: [
     { id: 'industry', short: 'New industry', stat: '1', unit: 'new industry', title: 'New industry: cruise', detail: 'Into the cruise industry, starting with a cruise vessel pilot transfer.' },
-    { id: 'product', short: 'Product approved', stat: 'ABS', unit: 'approved', title: 'New product approved', detail: 'Our loadicator software, approved by ABS under the new Grain Code.' },
+    { id: 'product', short: 'Product approved', stat: '04', unit: 'approvals', title: 'New product approved', detail: 'Our loadicator software was approved by ABS, LR, NK and RINA under the new Grain Code.' },
     { id: 'specialization', short: 'Specialisation', stat: '50+', unit: 'specialist inspections', title: 'New specialisation', detail: 'We ventured into the cruise industry, dry docking and inspections — alongside pre-purchase, IHM, FAT attendance and condition surveys.' },
     { id: 'davit', short: 'Davit crane', stat: 'Davit Crane', unit: 'new product', title: 'New product: Electric Slewing Davit Crane', detail: 'The 21K-3T4M — a compact, fully electric davit crane designed for reliable marine and offshore lifting operations.' },
   ],
