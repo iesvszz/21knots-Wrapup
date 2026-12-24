@@ -1,5 +1,5 @@
 import { projects, projectsIntro } from '../../data/projects.js';
-import w_blueprints from '../../assets/work/w-blueprints.webp';
+import engineeringTeam from '../../assets/work/engineering-team-blueprints.png';
 import { Media } from '../shared/Media.jsx';
 import { BlurFade } from '../ui/BlurFade.jsx';
 import { NumberTicker, SectionHeader } from '../ui/primitives.jsx';
@@ -27,7 +27,7 @@ export function Projects() {
               <p className="bento__desc">{projectsIntro.label.charAt(0).toUpperCase() + projectsIntro.label.slice(1)} in 2026.</p>
             </div>
             <div className="bento__media">
-              <Media src={w_blueprints} label="Design & engineering" alt="Engineering drawings on the desk" tone="light" fill />
+              <Media src={engineeringTeam} label="Design & engineering" alt="Engineering team reviewing ship blueprints" tone="light" fill />
             </div>
           </BlurFade>
 

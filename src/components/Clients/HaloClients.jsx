@@ -67,11 +67,13 @@ function odometer(c, place) {
 
 function layoutFor(W, H, n) {
   const compact = W < 700;
-  const cardW = compact ? 150 : Math.max(150, Math.min(230, W * 0.135));
+  const cardW = compact
+    ? Math.max(110, Math.min(150, W * 0.19, H * 0.26))
+    : Math.max(150, Math.min(230, W * 0.135, H * 0.22));
   const cardH = Math.round(cardW * 0.76);
   const gap = cardW * 0.1;
   const R = (n * (cardW + gap)) / (2 * Math.PI);
-  const P = compact ? Math.max(380, W * 1.0) : Math.max(560, W * 0.4); // perspective: smaller = wider lens
+  const P = compact ? Math.max(380, Math.min(W * 1.0, H * 1.1)) : Math.max(560, Math.min(W * 0.4, H * 0.75)); // perspective: smaller = wider lens
   // outside: the whole ring fits ~70% (desktop) / 92% (phone) of the width
   const D = (2 * R * P) / ((compact ? 0.95 : 0.7) * W) + R * 0.35;
   const outside = { tz: P - D, ty: compact ? -H * 0.02 : H * 0.02, tilt: 14, roll: -3 };

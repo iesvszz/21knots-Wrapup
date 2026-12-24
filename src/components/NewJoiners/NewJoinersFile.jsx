@@ -196,7 +196,7 @@ export function NewJoinersFile({
   openLabel = 'Open the file',
   closeLabel = 'Close the file',
   autoOpen = true,
-  height = 'min(100svh, 900px)',
+  height = 'clamp(380px, 88svh, 900px)',
 }) {
   const list = useMemo(() => people.slice(0, MAX), [people]);
   const n = list.length;
@@ -378,7 +378,7 @@ export function NewJoinersFile({
     <div
       ref={rootRef}
       className={`ffl-root ${open ? 'ffl-open' : ''} ${L?.compact ? 'ffl-compact' : ''}`}
-      style={{ ...vars, height, minHeight: 560 }}
+      style={{ ...vars, height, minHeight: 0 }}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
