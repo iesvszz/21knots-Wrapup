@@ -53,10 +53,10 @@
   --fs-stat: clamp(3.4rem, 7.4vw, 7.6rem);
 
   /* Space & shape */
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gutter: clamp(1.25rem, 3vw, 3.5rem);
   --gap: clamp(0.75rem, 1.4vw, 1.25rem);
   --section: clamp(5.5rem, 16vh, 11rem);
-  --maxw: 1320px;
+  --maxw: 1600px;
   --r-sm: 10px;
   --r: 18px;
   --r-lg: 28px;

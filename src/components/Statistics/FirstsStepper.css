@@ -10,7 +10,7 @@
   color: var(--fs-ink);
 }
 .fs-sticky { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; overflow-x: clip; padding: 24px 20px; }
-.fs-inner { margin: 0 auto; display: grid; width: 100%; max-width: 1080px; justify-items: center; }
+.fs-inner { margin: 0 auto; display: grid; width: 100%; max-width: 1400px; justify-items: center; }
 .fs-kicker { margin-bottom: 0.9rem; }
 .fs-title { margin: 0; max-width: 30em; text-align: center; font: 600 clamp(30px, 1.8vw + 20px, 46px)/1.08 var(--font); letter-spacing: -0.035em; color: var(--fs-ink); }
 .fs-title em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
